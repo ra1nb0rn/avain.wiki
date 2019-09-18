@@ -5,6 +5,7 @@ Welcome to the Wiki page of the AVAIN tool. AVAIN is a modular vulnerability ana
 ## Table of Contents
 * [Getting Started](wiki/Getting-Started)
 * [Usage](wiki/Usage)
+* [Output Structure](wiki/Output-Structure)
 * [Module Overview](wiki/Module-Overview)
 * [Framework Features](wiki/Framework-Features)
 * [Result Sharing](wiki/Result-Sharing)
