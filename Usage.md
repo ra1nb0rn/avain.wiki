@@ -38,3 +38,8 @@ Out of the above arguments, required is at least one of **-n/--network**, **-nL/
 
 Once called, AVAIN runs automatically without the need for further user interaction. If the user specified a certain output directory, the results are put into that directory. Otherwise they are put into a directory named similarly to ``avain_output-20180824_235333``, where the numbers are a (unique) timestamp of the current day and time.
 
+## Examples
+Three examples of how you can call AVAIN:
+* ``avain -n 192.168.0.1 192.168.0.100-150 -sN -c config/someconfig.cfg -v``
+* ``avain -n 192.168.0.* -uM -p T:80,U:53 -o http_dns_sec``
+* ``avain -sR path_to_sr_1 path_to_sr_2 -o network_analysis``
