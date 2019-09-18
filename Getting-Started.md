@@ -22,5 +22,12 @@ When running the container, you are given a bash shell and are placed into AVAIN
 
 
 ## Automated Installation
+To install AVAIN and all of its required software automatically, make sure you are in AVAIN's root directory and run:
+```
+./install.sh
+```
+By default the script is rather quiet. To make the installation process more verbose, supply ``-v`` as argument to the script. The software packages are installed with a platform specific package manager (macOS: [Homebrew](https://github.com/Homebrew/brew), Linux: [apt](https://en.wikipedia.org/wiki/APT_(Package_Manager))) and [pip / pip3](https://pip.pypa.io/en/stable/). For macOS this means you have to have [Homebrew](https://github.com/Homebrew/brew) installed beforehand. For Linux this means, your package manager has to be *apt* and unless you want to be asked for the password several times during the installation, you have to run the installation script as *root*. In case [apt](https://en.wikipedia.org/wiki/APT_(Package_Manager)) is not the main package manager on your Linux distribution, you may be fine by overwriting the ``LINUX_PACKAGE_MANAGER`` variable at the start of the installation script ``install.sh``.
+
+**Note:** After the installation, AVAIN may only be fully useable by the original user that installed it (and *root*).
 
 ## Manual Installation
