@@ -1,1 +1,6 @@
-WIP
+## AVAIN - a Framework for Automated Vulnerability Indication for the IoT in IP-based Networks
+* Reference: <p class="citation"><strong><a href="http://tubiblio.ulb.tu-darmstadt.de/view/person/Egert=3ARolf=3A=3A.html"><span class="person_name">Egert, Rolf</span></a> ; <a href="http://tubiblio.ulb.tu-darmstadt.de/view/person/Grube=3ATim=3A=3A.html"><span class="person_name">Grube, Tim</span></a> ; <a href="http://tubiblio.ulb.tu-darmstadt.de/view/person/Born=3ADustin=3A=3A.html"><span class="person_name">Born, Dustin</span></a> ; <a href="http://tubiblio.ulb.tu-darmstadt.de/view/person/M=FChlh=E4user=3AMax=3A=3A.html"><span class="person_name">Mühlhäuser, Max</span></a></strong> (2019):<br /><a href="http://tubiblio.ulb.tu-darmstadt.de/112235/"><em>AVAIN - a Framework for Automated Vulnerability Indication for the IoT in IP-based Networks.</em><br /></a>In: International Conference on Networked Systems (Netsys), Garchin b. München, 18-21.03.2019, [Conference Item]<br /><br /></p>
+* [Video of Demo Presentation](https://netsys2019.org/videos/netsys-lightning-talk-1/)
+
+## (Accepted) Modular Vulnerability Indication for the IoT in IP-based Networks
+* Our paper titled "Modular Vulnerability Indication for the IoT in IP-based Networks" was accepted at the IEEE GLOBECOM 2019 Workshop on Security and Privacy in Smart, Cooperative IoT and CPS in Waikoloa, Hawaii, which takes place in December 2019.
