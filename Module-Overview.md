@@ -18,6 +18,8 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * Several files that contain information about the modules's aggregation decisions (mostly useful for debugging)
 * **Used Software:** [Nmap](https://nmap.org) (Apt / Homebrew)
 
+***
+
 ### CVE analysis
 * **Path**: [``modules/cve_correlation``](https://github.com/DustinBorn/avain/tree/master/modules/cve_correlation)
 * **Description:**
