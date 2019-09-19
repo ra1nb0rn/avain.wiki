@@ -1,1 +1,11 @@
-WIP
+# WIP
+## Introduction
+AVAIN is a **modular** framework for the vulnerability analysis or penetration test of computer networks and individual machines. As such, its functionality is highly dependent on its modules. This wiki page describes what kind of modules avain *currently* has, what they can do and how their output looks like.
+
+## Module Overview
+| Module path / name | Description | Output files | Used Software |
+|:---:|---|---|---|
+| nmap | <ul><li>Configurable Nmap scan (with additional scripts)</li><li>Aggregation of Nmap's results:<ul><li>Correlation of different results within Nmap's output</li><li>Determination of most likely OS judging by Nmap's OS, service &amp; script results</li></ul></li></ul> | <ul><li>Raw Nmap txt output</li><li>Raw Nmap XML output</li><li>An AVAIN [scan result](Result-Sharing)</li><li>Several files that contain information about the modules's aggregation decisions (mostly useful for debugging)</li></ul> | [Nmap](https://nmap.org) (Apt&nbsp;/&nbsp;Homebrew)
+| cve_correlation | <ul><li>Uses the shared AVAIN [scan result](Result-Sharing) to look up CVE / NVD information for OS and services</li><li>Uses a locally built NVD database to find fitting CVE / NVD entries (i.e. works offline)</li><li>Update interval of local database is configurable</li><li>**Only** works for OS &amp; services that have a [CPE](https://csrc.nist.gov/projects/security-content-automation-protocol/specifications/cpe/) string in the scan result</li><li>The module file is executable and can be run without AVAIN</li></ul> | <ul><li>A file containing all found NVD entries for every service on every scanned host. Every entry contains the CVE ID, a description, a link to the entry on the NVD's website, a CVSSv3 score &amp; the CVSS attack vector</li><li>A CVE summary file that shows the number of CVE / NVD entries found for every service and the aggregated CVSSv3 score  for every service and for the host itself</li><li>An AVAIN [vuln score](Result-Sharing) result</li></ul> | <ul><li>[Sqlite3](https://www.sqlite.org/index.html) (Apt&nbsp;/&nbsp;Homebrew)</li><li>[cvsslib](https://github.com/ctxis/cvsslib) (Pip)</li><li>[packaging](https://pypi.org/project/packaging/) (Pip)</li></ul>
+
+
