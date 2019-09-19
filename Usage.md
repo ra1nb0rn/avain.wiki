@@ -5,7 +5,8 @@ After the successful installation of AVAIN, it can be invoked from the command l
 ```
 avain -n 192.168.0.1
 ```
-Once this command is run, AVAIN starts the vulnerability analysis / penetration test of the host ``192.168.0.1`` and will output the results to a directory of the following form: ``avain_output-{timestamp}``, where {timestamp} is representative for the datetime timestamp when AVAIN was invoked. The structure of the output directory is explained on [a separate wiki page](Output-Structure).
+Once this command is run, AVAIN starts the vulnerability analysis / penetration test of the host ``192.168.0.1`` and will output the results to a directory of the following form: ``avain_output-{timestamp}``, where {timestamp} is representative for the datetime timestamp when AVAIN was invoked. The structure of the output directory is explained on [a separate wiki page](Output-Structure).<br>
+**Important:** AVAIN can only be run once at a time, multiple instances at the same time can lead to consistency issues.
 
 ## Program Arguments
 If AVAIN is invoked without any arguments, the usage information is displayed:
