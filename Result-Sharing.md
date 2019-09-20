@@ -62,7 +62,7 @@ The format for vulnerability score results is fairly simple. An example result i
     "192.168.0.101": 7.4
 }
 ```
-It is as simple as listing every host with its vulnerability / security score. The score has to be a float between 0 and 10. Apart from that there are no restrictions. The semantic meaning behind the score should be somewhat aligned to the [CVSSv3.1 framework|(https://www.first.org/cvss/) by considering the attack vector of the discovered vulnerability of a host.
+It is as simple as listing every host with its vulnerability / security score. The score has to be a float between 0 and 10. Apart from that there are no restrictions. The semantic meaning behind the score should be somewhat aligned to the [CVSSv3.1 framework](https://www.first.org/cvss/) by considering the attack vector of the discovered vulnerability of a host.
 
 ### Aggregation
 <!-- say where to find the aggregated files in the output -->
