@@ -10,6 +10,17 @@ AVAIN and its modules can be configured to a high degree. The default configurat
 | add_scripts | comma separated list of Nmap scripts | Additional scripts that Nmap should use while scanning | default, http-headers, smb&#8209;os-discovery, banner |
 | timing_template | integer | The [timing template](https://nmap.org/book/man-performance.html) for Nmap to use | 3 |
 
+## CVE Analysis Module
+| Parameter name | Type | Description | Default |
+|:---:|:---:|---|:---:|
+| DB_expire | integer | The time period in minutes after which the locally built NVD database expires and should be updated | 10080 (one&nbsp;week) |
+| skip_os | boolean | Whether to skip searching for CVE / NVD entries for the OS node in a host's [scan result](Result-Sharing). Mosty likely, OS information is sparse in which case searching for entries takes a long time | True |
+| max_cve_count | integer | The maximum number of CVE / NVD entries to put into the ```found_cves.json`` result file for a given CPE in a host's [scan result](Result-Sharing) | -1 (unlimited) |
+| squash_cpes | boolean | If a given CPE is invalid or too imprecise, the module tries to discover appropriate sub CPEs. If ``squash_cpes`` is True, the CVEs for every discovered CPE are logically put under the original CPE in the JSON output file and not under the actual CPE they were discovered by. | True |
+| allow_versionless_search | boolean | Whether to search for CVE / NVD entries for a CPE string without a version entry | True |
+| max_print_count | integer | How many NVD entries per CPE to print on the screen during the analysis | 20 |
+
+
 ## Core
 | Parameter name | Type | Description | Default |
 |:---:|:---:|---|:---:|
