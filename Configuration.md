@@ -38,7 +38,7 @@ AVAIN and its modules can be configured to a high degree. The default configurat
 |:---:|:---:|---|:---:|
 | wordlist | filepath to wordlist | The filepath needs to be absolute or relative to the module's (working) directory | [Dirbuster's small directory wordlist](https://www.owasp.org/index.php/Category:OWASP_DirBuster_Project#The_DirBuster_Lists) |
 | extensions | comma separated list | list of file extensions to search for (no extension is always searched for) | php, html |
-| depth | integer | The maximum depth to brute force to (base = depth 1), e.g. the directory /news/december is not brute forced for new paths by default | 2 |
+| depth | integer | The maximum depth to brute force to (base = depth 1), e.g. the directory ``/news/december/`` is not brute forced for new paths by default | 2 |
 | threads | integer | How many threads gobuster should use | 10 |
 | do_reverse_dns | boolean | Whether to lookup an IPs domain name and use that for brute forcing | True |
 | allow_file_depth_search | boolean | Whether to brute force what appears to be file endpoints for new directories, e.g. to find the path /index.php/news | False |
@@ -49,14 +49,18 @@ AVAIN and its modules can be configured to a high degree. The default configurat
 ## Web Crawler / Scraper Module
 | Parameter name | Type | Description | Default |
 |:---:|:---:|---|:---:|
-| do_reverse_dns | | | |
-| max_depth | | | |
-| user_agent | | | |
-| cookies | | | |
-| use_linkfinder | | | |
-| use_selenium | | | |
-| | | | |
-| | | | |
+| do_reverse_dns | boolean | Whether to lookup an IPs domain name and use that for brute forcing | True |
+| max_depth | integer | Specifies the maximum depth to crawl / scrape, e.g. by default the path ``/news/december/resources/`` is not scraped. Specify an integer < 0 to for unlimited.| 3 |
+| user_agent | string | The user agent string to use while crawling | Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1) |
+| cookies | JSON object with "name":&nbsp;"value" pairs | The cookies to use while crawling, e.g. authorization cookies | {} (None) |
+| use_selenium | boolean | Whether to use Selenium to crawl websites dynamically, execute the scripts on a website, and observe the made HTTP requests to find new URLs and GET / POST parameters | True |
+| extract_info_from_forms | boolean | Parse HTML forms in a website's source code to extract new URLs and GET / POST parameters | True |
+| extract_comments | boolean | Whether to extract comments from the source code of crawled websites | True |
+| use_linkfinder | boolean | Whether to use LinkFinder to extract new URLs. LinkFinder can lead to false positives. | False |
+| check_linkfinder | boolean | Whether to check discovered URLs by LinkFinder for existence to weed out false positives | True |
+| linkfinder_check_timeout | boolean | How long to wait for a response when checking for a URLs existence | |
+| crawl_parameter_links | boolean | Whether to crawl paths again, but with different GET parameters than before | True |
+| max_path_visits | integer | How many times max to visit / crawl a path. E.g. if a timestamp is included into the URL via a GET parameter, without using ``max_path_visits`` we would crawl forever. On the other hand, if a website uses GET parameters to send the visitor to a specific page, we may miss pages if this parameter is set too low. | 25 |
 
 ## Core
 | Parameter name | Type | Description | Default |
