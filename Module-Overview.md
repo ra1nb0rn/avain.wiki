@@ -1,4 +1,3 @@
-# WIP
 ## Introduction
 AVAIN is a **modular** framework for the vulnerability analysis or penetration test of computer networks and individual machines. As such, its functionality is highly dependent on its modules. This wiki page describes what kind of modules avain *currently* has, what they can do and how their output looks like.
 
@@ -42,13 +41,13 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 
 ***
 
-### Gobuster Directory Bruteforce
+### Gobuster Directory Brute Force
 * **Path**: [``modules/web/gobuster``](https://github.com/DustinBorn/avain/tree/master/modules/web/gobuster)
 * **Description:**
-  * Directory bruteforce based on the given AVAIN [scan result](Result-Sharing)
+  * Directory brute force based on the given AVAIN [scan result](Result-Sharing)
   * Configurable wordlist, extensions, depth and more
   * Configurable timeout per directory and host
-  * Directories to exclude from the bruteforce can be configured
+  * Directories to exclude from the brute force can be configured
 * **Output files:**
   * The full gobuster output
   * An AVAIN [webserver map](Result-Sharing)
@@ -63,6 +62,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * Uses [Scrapy]() at its base and parses HTML forms to discover GET / POST parameters
   * Uses [https://github.com/SeleniumHQ/selenium] &amp; [https://github.com/wkeeling/selenium-wire] to crawl website dynamically, i.e. execute the scripts and observe the HTTP requests made
   * Discovers new domains and source code comments
+  * Can use [LinkFinder](https://github.com/GerbenJavado/LinkFinder) to search for more URLs in code
 * **Output files:**
   * The full scrapy output
   * An AVAIN [webserver map](Result-Sharing)
@@ -73,5 +73,29 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * [Selenium](https://github.com/SeleniumHQ/selenium) & [Selenium-wire](https://github.com/wkeeling/selenium-wire) (both via Pip)
   * [comment_parser](https://github.com/jeanralphaviles/comment_parser) (Pip)
   * [Chromedriver](https://github.com/SeleniumHQ/selenium/wiki/ChromeDriver) (Apt)
+  * [LinkFinder](https://github.com/GerbenJavado/LinkFinder) (via download of repository)
 
 ***
+
+### SSH Credential Brute Force
+* **Path**: [``modules/login_bruteforce/hydra_ssh``](https://github.com/DustinBorn/avain/tree/master/modules/login_bruteforce/hydra_ssh)
+* **Description:**
+  * Uses the given AVAIN [scan result](Result-Sharing) and [Hydra](https://github.com/vanhauser-thc/thc-hydra) to brute force SSH servers for valid login credentials
+  * Number of tasks &amp; wordlist to use are configurable
+* **Output files:**
+  * The full Hydra output as txt and JSON
+  * A list of found valid credentials
+* **Used Software:** [Hydra](https://github.com/vanhauser-thc/thc-hydra) (Apt / (Homebrew))
+* **Note:** There are problems ([see Hydra's README](https://github.com/vanhauser-thc/thc-hydra/)) with Hydra and its SSH support on macOS. Therefore installing a good version of Hydra with working SSH support on macOS needs to be done manually.
+
+### Telnet Credential Brute Force
+* **Path**: [``modules/login_bruteforce/hydra_telnet``](https://github.com/DustinBorn/avain/tree/master/modules/login_bruteforce/hydra_telnet)
+* **Description:**
+  * Uses the given AVAIN [scan result](Result-Sharing) and [Hydra](https://github.com/vanhauser-thc/thc-hydra) to brute force Telnet servers for valid login credentials
+  * Number of tasks &amp; wordlist to use are configurable
+  * **Note:** there have been issues with running Hydra against Telnet servers. Therefore this module times Hydra out after a configurable period of time. In case a timeout occurred, a special ``timeout.txt`` file is output as part of the module's results.
+* **Output files:**
+  * The full Hydra output as txt and JSON
+  * A list of found valid credentials
+  * In case of a timeout: ``timeout.txt``
+* **Used Software:** [Hydra](https://github.com/vanhauser-thc/thc-hydra) (Apt / (Homebrew))
