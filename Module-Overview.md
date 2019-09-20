@@ -4,7 +4,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 
 ## Module Overview
 
-### Nmap
+### Nmap Scanner
 * **Path**: [``modules/nmap``](https://github.com/DustinBorn/avain/tree/master/modules/nmap)
 * **Description:**
   * Configurable Nmap scan (with additional scripts)
@@ -20,7 +20,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 
 ***
 
-### CVE analysis
+### CVE Analyzer
 * **Path**: [``modules/cve_correlation``](https://github.com/DustinBorn/avain/tree/master/modules/cve_correlation)
 * **Description:**
   * Uses the shared AVAIN [scan result](Result-Sharing) to look up CVE / NVD information for OS and services
@@ -37,4 +37,18 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * [Sqlite3](https://www.sqlite.org/index.html) (Apt / Homebrew)
   * [cvsslib](https://github.com/ctxis/cvsslib) (Pip)
   * [packaging](https://pypi.org/project/packaging/) (Pip)
+  * [Nlohmann's JSON parser for C++](https://github.com/nlohmann/json)
+  * [SQLiteCpp](https://github.com/SRombauts/SQLiteCpp) (Git submodule)
 
+***
+
+### Gobuster Directory Bruteforce
+* **Path**: [``modules/web/gobuster``](https://github.com/DustinBorn/avain/tree/master/modules/web/gobuster)
+* **Description:**
+  * Directory bruteforce with configurable wordlist, extensions, depth and more
+  * Configurable timeout per directory and host
+  * Directories to exclude from the bruteforce can be configured
+* **Output files:**
+  * The full gobuster output
+  * An AVAIN [webserver map](Result-Sharing)
+* **Used Software:** [gobuster](https://github.com/OJ/gobuster) (Apt / Go / Homebrew)
