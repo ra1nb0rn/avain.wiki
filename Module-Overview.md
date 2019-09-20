@@ -88,6 +88,8 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 * **Used Software:** [Hydra](https://github.com/vanhauser-thc/thc-hydra) (Apt / (Homebrew))
 * **Note:** There are problems ([see Hydra's README](https://github.com/vanhauser-thc/thc-hydra/)) with Hydra and its SSH support on macOS. Therefore installing a good version of Hydra with working SSH support on macOS needs to be done manually.
 
+***
+
 ### Telnet Credential Brute Force
 * **Path**: [``modules/login_bruteforce/hydra_telnet``](https://github.com/DustinBorn/avain/tree/master/modules/login_bruteforce/hydra_telnet)
 * **Description:**
