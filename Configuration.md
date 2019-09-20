@@ -1,6 +1,15 @@
 ## Introduction
 AVAIN and its modules can be configured to a high degree. The default configuration file is located at [``config/default_config.txt``](https://github.com/DustinBorn/avain/blob/master/config/default_config.txt). With the [``-c``](Usage#c_flag) program argument, the user can specify their own custom configuration. The values in the custom config file overwrite the default values. The custom config does not have to contain all configuration parameters, only the ones that should be overwritten. This wiki page describes the existing configuration parameters for AVAIN's core and all of its current modules. How a module can use the AVAIN framework to specify its own configuration parameters is described on the [Creating a New Module](Creating-a-New-Module) wiki page.
 
+## Nmap Scanner Module
+| Parameter name | Type | Description | Default |
+|:---:|:---:|---|:---:|
+| add_nmap_params | string of program arguments | Specifies what additional program arguments to supply to the Nmap call | commented out |
+| scan_type | string | The [scan types for Nmap](https://nmap.org/book/man-port-scanning-techniques.html) to use, e.g. S for Syn, U for UDP or SU for both | S |
+| fast_scan | boolean | If true, scan with [``T5``](https://nmap.org/book/man-performance.html) timing template and [``-F``](https://nmap.org/book/man-port-specification.html) Nmap flag | False |
+| add_scripts | comma separated list of Nmap scripts | Additional scripts that Nmap should use while scanning | default, http-headers, smb&#8209;os-discovery, banner |
+| timing_template | integer | The [timing template](https://nmap.org/book/man-performance.html) for Nmap to use | 3 |
+
 ## Core
 | Parameter name | Type | Description | Default |
 |:---:|:---:|---|:---:|
