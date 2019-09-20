@@ -20,6 +20,32 @@ AVAIN and its modules can be configured to a high degree. The default configurat
 | allow_versionless_search | boolean | Whether to search for CVE / NVD entries for a CPE string without a version entry | True |
 | max_print_count | integer | How many NVD entries per CPE to print on the screen during the analysis | 20 |
 
+## Hydra Credential Brute Forcer for SSH
+| Parameter name | Type | Description | Default |
+|:---:|:---:|---|:---:|
+| wordlists | a comma separated list of wordlists to use | <ul><li>Wordlists need to be specified as absolute path or relative to the module's (working) directory</li><li>Wordlists have to have one ``name:password`` entry per line</li></ul> | The [Mirai wordlist](https://github.com/DustinBorn/avain/blob/master/modules/login_bruteforce/wordlists/mirai_user_pass.txt) |
+| tasks | integer | The number Hydra tasks (or threads) to use | 4 |
+
+## Hydra Credential Brute Forcer for Telnet
+| Parameter name | Type | Description | Default |
+|:---:|:---:|---|:---:|
+| wordlists | a comma separated list of wordlists to use | <ul><li>Wordlists need to be specified as absolute path or relative to the module's (working) directory</li><li>Wordlists have to have one ``name:password`` entry per line</li></ul> | The [Mirai wordlist](https://github.com/DustinBorn/avain/blob/master/modules/login_bruteforce/wordlists/mirai_user_pass.txt) |
+| tasks | integer | The number Hydra tasks (or threads) to use | 16 |
+| timeout | integer | The number of seconds after which to kill the Hydra process. Sometimes Hydra cannot brute force a Telnet service properly, so killing the process is the fallback strategy. | 300 (5&nbsp;minutes) |
+
+## Gobuster Directory Brute Force Module
+| Parameter name | Type | Description | Default |
+|:---:|:---:|---|:---:|
+| wordlist | filepath to wordlist | The filepath needs to be absolute or relative to the module's (working) directory | [Dirbuster's small directory wordlist](https://www.owasp.org/index.php/Category:OWASP_DirBuster_Project#The_DirBuster_Lists) |
+| extensions | comma separated list | list of file extensions to search for (no extension is always searched for) | php, html |
+| depth | integer | The maximum depth to brute force to (base = depth 1), e.g. the directory /news/december is not brute forced for new paths by default | 2 |
+| threads | integer | How many threads gobuster should use | 10 |
+| do_reverse_dns | boolean | Whether to lookup an IPs domain name and use that for brute forcing | True |
+| allow_file_depth_search | boolean | Whether to brute force what appears to be file endpoints for new directories, e.g. to find the path /index.php/news | False |
+| exclude_dirs | comma separated list of directories | Directories that should not be brute forced | js, css |
+| per_directory_timeout | integer | Specifies a timeout in seconds after which to kill the gobuster process for the current directory in case brute forcing takes too much time | 300 (5&nbsp; minutes) |
+| per_host_timeout | integer | Specifies a timeout in seconds after which to stop bruteforcing the current host, in case the host is too slow | 1800 (30&nbsp;minutes) |
+
 
 ## Core
 | Parameter name | Type | Description | Default |
