@@ -9,4 +9,5 @@ At its base, AVAIN is a **modular** framework for vulnerability analysis &amp; p
 * Fully automated vulnerability analysis / penetration test without requiring user interaction.
 * Users can provide custom [shared results](Result-Sharing) that become part of the aggregation.
 * Modules can be equipped with a [separate installation script](Creating-a-New-Module) that is automatically invoked during the automated installation.
+* Modules can be equipped with a [separate module updater script](Creating-a-New-Module) that is automatically invoked when all of the modules are to be updated.
 * AVAIN enables modules to become highly configurable by allowing for easy definition and access of configuration parameters <br>(see [Creating a New Module](Creating-a-New-Module)).
