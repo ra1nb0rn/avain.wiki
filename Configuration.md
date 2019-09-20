@@ -52,7 +52,7 @@ AVAIN and its modules can be configured to a high degree. The default configurat
 | do_reverse_dns | boolean | Whether to lookup an IPs domain name and use that for brute forcing | True |
 | max_depth | integer | Specifies the maximum depth to crawl / scrape, e.g. by default the path ``/news/december/resources/`` is not scraped. Specify an integer < 0 to for unlimited.| 3 |
 | user_agent | string | The user agent string to use while crawling | Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1) |
-| cookies | JSON object with "name":&nbsp;"value" pairs | The cookies to use while crawling, e.g. authorization cookies | {} (None) |
+| cookies | JSON obj w/ "name":&nbsp;"val" pairs | The cookies to use while crawling, e.g. authorization cookies | {} (None) |
 | use_selenium | boolean | Whether to use Selenium to crawl websites dynamically, execute the scripts on a website, and observe the made HTTP requests to find new URLs and GET / POST parameters | True |
 | extract_info_from_forms | boolean | Parse HTML forms in a website's source code to extract new URLs and GET / POST parameters | True |
 | extract_comments | boolean | Whether to extract comments from the source code of crawled websites | True |
