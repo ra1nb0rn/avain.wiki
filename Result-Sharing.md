@@ -55,9 +55,17 @@ The following gives a rough idea about how scan results are aggregated:
 * OS nodes are aggregated in the same way as port nodes.
 * Other attributes apart from CPE, name and service info that show more miscellaneous information are simply united and not specially aggregated
 
+### Result files
+The result files can be found in the subdirectory ``scan_result_aggregation/`` relative to the base of AVAIN's output directory. There is only one file in this subdirectory, which is a JSON file containing the aggregated scan results.
 
 ## Webserver Map Result
-...
+... WIP
+
+### Result files
+The result files can be found in the subdirectory ``webserver_map_aggregation/`` starting from the base of AVAIN's output directory. In this subdirectory are two files that show respectively:
+1. The aggregated webserver map as JSON file
+2. A text file containing a simple overview of discovered URLs, ordered by their status code.
+
 
 ## Vuln Score Result
 The format for vulnerability score results is fairly simple. An example result is:
@@ -73,4 +81,13 @@ The format for vulnerability score results is fairly simple. An example result i
 It is as simple as listing every host with its vulnerability / security score. The score has to be a float between 0 and 10. Apart from that there are no restrictions. The semantic meaning behind the score should be somewhat aligned to the [CVSSv3.1 framework](https://www.first.org/cvss/) by considering the attack vector of the discovered vulnerability of a host.
 
 ### Aggregation
-<!-- say where to find the aggregated files in the output -->
+The basis is that we have different vulnerability scores per host coming from different modules. In the aggregation, for one host the highest available vulnerability score returned by any module is chosen as its final vulnerability score.
+
+In the end, after all modules have been executed, what remains is essentially one list of (host, vuln score) pairs. As the final output of AVAIN is a score indicating the (in)security or vulnerability level of the network, these host scores need to be aggregated. This is done via a weighted arithmetic mean that tries to have high vulnerability scores be more impactful to the security score of the network, while not simply choosing the highest one. This is done to reflect the fact that while an insecure host in the network is a big threat, it does not necessarily make the whole network as insecure as that one host.
+
+### Result files
+The result files can be found in the subdirectory ``vuln_score_aggregation/`` relative to the base of AVAIN's output directory. There are three files in this subdirectory that show respectively:
+1. An overview of what module assigned which score to what host
+2. Every host with its aggregated vulnerability score
+3. The aggregated vulnerability score of the network, i.e. the final result
+
