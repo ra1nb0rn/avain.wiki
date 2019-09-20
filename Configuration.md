@@ -46,6 +46,17 @@ AVAIN and its modules can be configured to a high degree. The default configurat
 | per_directory_timeout | integer | Specifies a timeout in seconds after which to kill the gobuster process for the current directory in case brute forcing takes too much time | 300 (5&nbsp; minutes) |
 | per_host_timeout | integer | Specifies a timeout in seconds after which to stop bruteforcing the current host, in case the host is too slow | 1800 (30&nbsp;minutes) |
 
+## Web Crawler / Scraper Module
+| Parameter name | Type | Description | Default |
+|:---:|:---:|---|:---:|
+| do_reverse_dns | | | |
+| max_depth | | | |
+| user_agent | | | |
+| cookies | | | |
+| use_linkfinder | | | |
+| use_selenium | | | |
+| | | | |
+| | | | |
 
 ## Core
 | Parameter name | Type | Description | Default |
