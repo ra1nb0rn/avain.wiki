@@ -43,10 +43,18 @@ For brevity, only one host is shown above. All hosts are indexed by their (IPv4)
 * The ``tcp`` and ``udp`` entries are each dissected into objects for every detected port, hence their indexing by port numbers.
 * Every port node contains one or more port information nodes stored within a list, similar to the "os" node. For port information nodes the same rules apply for the ``name`` and ``cpes`` entry as for OS information nodes. Furthermore, if the ``service`` field exists, it has to be a string describing the service, e.g, ``"ssh"`` or ``"http"``.
 
-Additionally, a scan result can contain one or more ``"trust"`` fields that can reside on any one of the different hierarchy levels. This fields symbolizes how much a module trusts its results, i.e. how accurate and valuable it perceives its results to be. It is basically a quality of data indicator. The value of the ``"trust"`` field can be any integer or floating point number. Apart from the aforementioned restrictions, scan results can contain other custom information, which is not specially aggregated like the constrained information is.
+Additionally, a scan result can contain one or more ``"trust"`` fields that can reside on any one of the different hierarchy levels. This fields symbolizes how much a module trusts its results, i.e. how accurate and valuable it perceives its results to be. It is basically a quality of data indicator. The value of the ``"trust"`` field can be any integer or floating point number. If a scan result does not contain a ``"trust"`` field, it is assigned the configured default value by the scan result processor. Apart from the aforementioned restrictions, scan results can contain other custom information, which is not specially aggregated like the constrained information is.
 
 ### Aggregation
-<!-- say where to find the aggregated files in the output -->
+The following gives a rough idea about how scan results are aggregated:
+* Non overlapping port nodes and os nodes of several scan results are simply united because they contain no overlapping information.
+* Port nodes from different scan results that overlap, i.e. that have the same ``portid``, are first grouped together by their CPE and service name. Then the groups are aggregated, by choosing the most specific information available, i.e. CPE ``cpe:/o:apple:mac_os_x:10.12.4`` would be chosen over ``cpe:/o:apple:mac_os_x:10.12``. A similiar concept is used for service name aggregation if no CPEs are available. The ``trust`` of the aggregated port node is either the maximum available value if per configuration ``scan_trust_aggr_scheme = TRUST_MAX`` or a newly computed one based on the original ones if ``scan_trust_aggr_scheme = TRUST_AGGR``. Next, we have only dissimilar port nodes for the current ``portid`` remaining. These are aggregated depending on the ``scan_result_aggr_scheme`` config parameter to get the final result:
+  * ``SINGLE``: the single result with the highest trust rating is chosen
+  * ``MULTIPLE``: the results are kept without further processing
+  * ``FILTER``: similar products are filtered out, i.e. out of macOS 10.12 and macOS 10.13, only the one with the highest trust rating is chosen
+* OS nodes are aggregated in the same way as port nodes.
+* Other attributes apart from CPE, name and service info that show more miscellaneous information are simply united and not specially aggregated
+
 
 ## Webserver Map Result
 ...
