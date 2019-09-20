@@ -45,10 +45,33 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ### Gobuster Directory Bruteforce
 * **Path**: [``modules/web/gobuster``](https://github.com/DustinBorn/avain/tree/master/modules/web/gobuster)
 * **Description:**
-  * Directory bruteforce with configurable wordlist, extensions, depth and more
+  * Directory bruteforce based on the given AVAIN [scan result](Result-Sharing)
+  * Configurable wordlist, extensions, depth and more
   * Configurable timeout per directory and host
   * Directories to exclude from the bruteforce can be configured
 * **Output files:**
   * The full gobuster output
   * An AVAIN [webserver map](Result-Sharing)
 * **Used Software:** [gobuster](https://github.com/OJ/gobuster) (Apt / Go / Homebrew)
+
+***
+
+### Web Crawler / Scraper
+* **Path**: [``modules/web/crawler``](https://github.com/DustinBorn/avain/tree/master/modules/web/crawler)
+* **Description:**
+  * Uses the given AVAIN [scan result &amp; webserver map](Result-Sharing) to crawl every host with an HTTP(s) server running
+  * Uses [Scrapy]() at its base and parses HTML forms to discover GET / POST parameters
+  * Uses [https://github.com/SeleniumHQ/selenium] &amp; [https://github.com/wkeeling/selenium-wire] to crawl website dynamically, i.e. execute the scripts and observe the HTTP requests made
+  * Discovers new domains and source code comments
+* **Output files:**
+  * The full scrapy output
+  * An AVAIN [webserver map](Result-Sharing)
+  * The discovered comments in txt an JSON format
+  * The discovered domains
+* **Used Software:**
+  * [Scrapy](https://github.com/scrapy/scrapy) (Pip)
+  * [Selenium](https://github.com/SeleniumHQ/selenium) & [Selenium-wire](https://github.com/wkeeling/selenium-wire) (both via Pip)
+  * [comment_parser](https://github.com/jeanralphaviles/comment_parser) (Pip)
+  * [Chromedriver](https://github.com/SeleniumHQ/selenium/wiki/ChromeDriver) (Apt)
+
+***
