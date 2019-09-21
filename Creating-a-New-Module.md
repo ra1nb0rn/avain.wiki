@@ -21,3 +21,14 @@ Alternatively to the enum keys, their values can be put into the dict of interme
 ```python
 INTERMEDIATE_RESULTS = {"SCAN": None}  # get the current SCAN result
 ```
+
+### Logging
+Every module has the ability to log events. First a logger needs to be setup. This can be done simply with:
+```python
+import logging
+logger = logging.getLogger(__name__)
+```
+Once set up, the logger can be used like this:
+```python
+logger.info("Starting the Nmap scan")
+```
