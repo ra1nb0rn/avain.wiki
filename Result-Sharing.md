@@ -1,10 +1,10 @@
 ## Introduction
-One feature of the AVAIN framework is that modules can share results which are automatically aggregated by the AVAIN core. This decreases the overall scanning / analysis work that modules have to do, as prior results can just be reused. It also allows for the creation of more sophisticated modules. As of now, result sharing only works for so called AVAIN results, which each have a predefined format and their own result processor class that is responsible for the aggregation and other tasks. The format of all AVAIN results is JSON or a Python dict, respectively. Apart from the AVAIN results, the idea exists to add simple result sharing without any aggregation etc. in the future.
+One feature of the AVAIN framework is that modules can share results which are automatically aggregated by the AVAIN core. This decreases the overall scanning / analysis work that modules have to do, as prior results can just be reused. It also allows for the creation of more sophisticated modules. As of now, result sharing only works for so called AVAIN results, which each have a predefined format and their own result processor class that is responsible for the aggregation and other tasks. New result types require new result processors. The format of all AVAIN results is JSON or a Python dict, respectively. Apart from the AVAIN results, the idea exists to add simple result sharing without any aggregation etc. in the future.
 
 This wiki page describes the format of the three currently available AVAIN result types: scan results, webserver map results and vuln score results. How modules can actually share these results is described on the [Creating a New Module](Creating-a-New-Module) wiki page.
 
 ## Scan Result
-An example scan result looks like the following (as JSON):
+Scan results store general information about the services and OS of assessed systems. As such, an example scan result looks like the following (as JSON):
 ```json
 {
    "192.168.178.36": {
@@ -59,7 +59,60 @@ The following gives a rough idea about how scan results are aggregated:
 The result files can be found in the subdirectory ``scan_result_aggregation/`` relative to the base of AVAIN's output directory. There is only one file in this subdirectory, which is a JSON file containing the aggregated scan results.
 
 ## Webserver Map Result
-... WIP
+Webserver map results store information about the structure of web servers. Structure refers to available paths and their return codes, GET / POST parameters and cookies. An example looks like the following:
+```json
+{
+   "192.168.42.101": {
+      "80": {
+         "example.lan": {
+            "200": {
+               "/login.php": {
+                  "GET": [
+                     "lang"
+                  ],
+                  "POST": [
+                     "username",
+                     "password",
+                     "login"
+                  ],
+                  "cookies": [
+                     "PHPSESSID"
+                  ],
+                  "instances": [
+                     {
+                        "GET": {
+                           "lang": "en"
+                        },
+                        "POST": {
+                           "username": "",
+                           "passowrd": "",
+                           "login": "Submit"
+                        },
+                        "cookies": {
+                           "PHPSESSID": "rs9651vpai7amd3hme8118d22o"
+                        }
+                     }
+                  ]
+               },
+               "/index.php": {}
+            },
+            "301": {
+               "/admin/": {
+                  "misc_info": "redirect to /login.php"
+               }
+            },
+            "403": {
+               "/secret/": {}
+            }
+         }
+      }
+   }
+}
+```
+As you can see, at the top level, the a webserver map result is indexed by IP addresses. A level lower, the data is indexed by port numbers. Therefore, the result shows data for a webserver at the network endpoint 192.168.56.101:80. The data on the third level, is indexed by domain / host names to be able to deal with virtual hosts. Let's call such a node on the third level a host node. A host node is indexed by HTTP response codes. Every response code node is indexed by paths on the web server. Paths must start with a leading "/" and be absolute. Similarly to before, let's call such a node a path node. A path node can contain 5 different keys, which are first ``GET``, ``POST`` and ``cookies`` to store a list of GET / POST parameters and cookie names that are used on the current path. Second, a path node can contain an ``instances`` key under which is stored a list of instances of the path and its parameters. This helps AVAIN to reconstruct actually viable combinations of the path's parameters. In the above example, we see a login attempt with an empty username and password and a session id within the ``instances`` node of the path ``/login.php``. The fifth accepted key for a path node is ``misc_info`` which stores other interesting information like the target of a redirect (see above the path ``/admin/``).
+
+### Aggregation
+Two webserver maps are mostly aggregated by simply uniting them as there is not really any data that could contradict each other. Duplicates at any level as well as empty instances are removed.
 
 ### Result files
 The result files can be found in the subdirectory ``webserver_map_aggregation/`` starting from the base of AVAIN's output directory. In this subdirectory are two files that show respectively:
@@ -68,7 +121,7 @@ The result files can be found in the subdirectory ``webserver_map_aggregation/``
 
 
 ## Vuln Score Result
-The format for vulnerability score results is fairly simple. An example result is:
+The purpose of vuln score results is to store quantified vulnerability information for every assessed host. The idea is to end up with a simple score that can easily be interpreted. The format for vulnerability score results is fairly simple. An example result is:
 ```json
 {
     "192.168.0.24": 6.8,
