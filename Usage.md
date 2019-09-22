@@ -24,7 +24,7 @@ The different program arguments are described as follows:
 * **-h / --help:** Prints AVAIN's help message and exits.
 * **-n / --networks:** Specify one or more networks to scan. A network can be a single IP, an IP range expression, a wildcard expression or a CIDR expression. This is identical to Nmap's concept of a network expression (see [here](https://nmap.org/book/nping-man-target-specification.html) "Specification and Examples"). To specify multiple networks, separate them with a space.
 * **-nL / --network-list:** Specify a file containing networks to include into or exclude from the scan. The file has to be a text file containing one network expression per line. If a network expression is prefixed with a ``+`` or has no prefix at all, the network is included into the scan. If a network expression is prefixed with a ``-``, the network is excluded from the scan.
-* **-uM / --update-modules:** A flag that signals AVAIN to update all of its modules.
+* <a id="um_flag"></a>**-uM / --update-modules:** A flag that signals AVAIN to update all of its modules.
 * <a id="c_flag"></a>**-c / --config:** Specify a custom [configuration file](Configuration) for AVAIN to use. The specified configuration overwrites AVAIN's default configuration.
 * <a id="o_flag"></a>**-o / --output:** Specify the name of the output directory. If the directory does not exist, AVAIN creates it.
 * **-p / --ports:** Set the ports that should be scanned on every host. As of now, it is not possible to set a custom setting per host. The port expressions are very similar to Nmap's port expressions (see [here](https://nmap.org/book/man-port-specification.html "Nmap Port Specification")). Multiple port expressions are separated by a comma.
