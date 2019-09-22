@@ -1,4 +1,3 @@
-## Wiki is WIP
 ## Welcome
 Welcome to the Wiki page of the AVAIN tool. AVAIN is a modular vulnerability analysis / penetration testing framework in which its modules can work collaboratively to achieve more sophisticated results.
 
