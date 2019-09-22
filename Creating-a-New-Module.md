@@ -55,3 +55,9 @@ logger.info("My message :)")
 ```
 The log entries will be visible in the global ``avain.log`` logfile at the root of the output directory.
 
+## Creating Module Specific Build Scripts
+In case a module requires installation of other components or resources before it can be used, it can create a ``avain_build.sh`` bash script that is automatically sourced by the main ``install.sh`` script that is exeucted to install AVAIN automatically. This way, it is easy for modules to include their own installation steps into the global installation process.
+
+## Creating Module Updaters
+In case a module has software or resources that need to stay up to date, it can create a separate ``module_updater.py`` file that is automatically executed if AVAIN is called with the [``-uM``](Usage#um_flag) flag or if the time since the last update exceeds the configured threshold. This module has to have a ``run`` function the same way normal modules do. Also, [shared results](Result-Sharing) can be returned via the list parameter of the ``run`` function and other files via the global ``CREATED_FILES`` variable, just like normal modules.
+
