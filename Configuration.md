@@ -55,7 +55,7 @@ Like in many programming languages, comments can be made with ``//`` and ``/* */
 | do_reverse_dns | boolean | Whether to lookup an IPs domain name and use that for brute forcing | True |
 | max_depth | integer | Specifies the maximum depth to crawl / scrape, e.g. by default the path ``/news/december/resources/`` is not scraped. Specify an integer < 0 to for unlimited.| 3 |
 | user_agent | string | The user agent string to use while crawling | Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1) |
-| cookies | JSON object | The cookies to use while crawling, e.g. authorization cookies. Cookies are put into the JSON object as "name": "value" pairs. | {} (None) |
+| cookie_str | string | The cookies to use while crawling, e.g. authorization cookies. A cookie is specified as key=value pair. Different cookies are separated in the string via a semicolon. This format is equal to the format of the ``document.cookie`` variable in JavaScript.  | "" (None) |
 | use_selenium | boolean | Whether to use Selenium to crawl websites dynamically, execute the scripts on a website, and observe the made HTTP requests to find new URLs and GET / POST parameters | True |
 | extract_info_from_forms | boolean | Parse HTML forms in a website's source code to extract new URLs and GET / POST parameters | True |
 | extract_comments | boolean | Whether to extract comments from the source code of crawled websites | True |
