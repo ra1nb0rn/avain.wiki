@@ -72,5 +72,6 @@ Like in many programming languages, comments can be made with ``//`` and ``/* */
 | default_trust | integer / float | Used by the [scan result processor](Result-Sharing) to assign a quality of data / trust value to results without such a value | 3 |
 | scan_trust_aggr_scheme | one of {TRUST_MAX, TRUST_AGGR} | Tells the [scan result processor](Result-Sharing) how to aggregate quality of data / trust values | TRUST_AGGR |
 | scan_result_aggr_scheme | one of {SINGLE, MULTIPLE, FILTER} | Tells the [scan result processor](Result-Sharing) how different scan results for the same service are aggregated | MULTIPLE |
-| module_update_interval | integer | The time period in minutes after which all of the modules should be updated | 20160 (two&nbsp;weeks) |
 | print_result_types | Comma separated list of [result types](Result-Sharing) | Tells AVAIN what shared results to print to the screen at the end of the vulnerability analysis | SCAN, WEBSERVER_MAP |
+| module_update_interval | integer | The time period in minutes after which all of the modules should be updated | 20160 (two&nbsp;weeks) |
+| automatic_module_updates | boolean | Whether module data should be updated automatically after every ``module_update_interval`` minutes or not | True |
