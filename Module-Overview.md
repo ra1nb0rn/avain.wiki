@@ -1,5 +1,5 @@
 ## Introduction
-AVAIN is a **modular** framework for the vulnerability analysis or penetration test of computer networks and individual machines. As such, its functionality is highly dependent on its modules. This wiki page describes what kind of modules avain *currently* has, what they can do and how their output looks like.
+AVAIN is a **modular** framework for the vulnerability analysis or penetration test of computer networks and individual machines. As such, its functionality is highly dependent on its modules. This wiki page describes what kind of modules avain *currently* has, what they can do, how their output looks like and what other tools and data they use.
 
 ## Module Overview
 
@@ -23,12 +23,13 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 * **Path**: [``modules/cve_correlation``](https://github.com/DustinBorn/avain/tree/master/modules/cve_correlation)
 * **Description:**
   * Uses the shared AVAIN [scan result](Result-Sharing) to look up CVE / NVD information for OS and services
-  * Uses a locally built NVD database to find fitting CVE / NVD entries (i.e. the module works offline)
+  * Use CVE / NVD information and Exploit DB data to search for available exploits
+  * Uses a locally built NVD database to find fitting CVE / NVD and EDB entries (i.e. the module works *offline*)
   * The update interval of the local database is configurable
   * **Only** works for OS &amp; services that have a [CPE](https://csrc.nist.gov/projects/security-content-automation-protocol/specifications/cpe/) string in the scan result
   * The module file is executable and can be run without AVAIN by supplying a [CPE](https://csrc.nist.gov/projects/security-content-automation-protocol/specifications/cpe/) string and a file to write the results to
 * **Output files:**
-  * A file containing all found NVD entries for every service on every scanned host. Every entry contains the CVE ID, a description, a link to the entry on the NVD's website, a CVSSv3 score &amp; the CVSS attack vector
+  * A file containing all found NVD entries for every service on every scanned host. Every entry contains the CVE ID, a description, a link to the entry on the NVD's website, a CVSSv3 score &amp; the CVSS attack vector and if available links to public exploits on EDB.
   * A CVE summary file that shows the number of CVE / NVD entries found for every service and the aggregated CVSSv3 score  for every service and for the host itself
   * An AVAIN [vuln score](Result-Sharing) result
   * Several files that contain information about the modules's aggregation decisions (mostly useful for debugging)
@@ -38,6 +39,10 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * [packaging](https://pypi.org/project/packaging/) (Pip)
   * [Nlohmann's JSON parser for C++](https://github.com/nlohmann/json)
   * [SQLiteCpp](https://github.com/SRombauts/SQLiteCpp) (Git submodule)
+* **Used data:**
+  * [NVD vulnerability data feeds](https://nvd.nist.gov/vuln/data-feeds)
+  * [CVE <-> EDB mapping information from cve-searchsploit](https://github.com/andreafioraldi/cve_searchsploit)
+  * [Data from the Exploit DB](https://www.exploit-db.com/) as necessary
 
 ***
 
