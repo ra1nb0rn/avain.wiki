@@ -98,7 +98,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 * **Used software:**
   * (SQLMap](https://github.com/sqlmapproject/sqlmap)
 * **Note:**
-  * SQLMap in some cases may have side effects that change DB data if SQL Injections are found. Therefore you may not want to disable this module against a sensitive or valuable system
+  * SQLMap in some cases may have side effects that change DB data if SQL Injections are found. Therefore you may not want to disable this module against a sensitive or valuable system.
 
 ***
 
