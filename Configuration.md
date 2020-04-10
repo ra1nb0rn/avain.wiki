@@ -1,8 +1,20 @@
 ## Introduction
-AVAIN and its modules can be configured to a high degree. The default configuration file is located at [``config/default_config.txt``](https://github.com/DustinBorn/avain/blob/master/config/default_config.txt). With the [``-c``](Usage#c_flag) program argument, the user can specify their own custom configuration. The values in the custom config file overwrite the default values. The custom config does not have to contain all configuration parameters, only the ones that should be overwritten. It is advised that the user supplies their own configuration file instead of manually overwriting the default configuration file. This wiki page describes the structure of the configuration file as well as the existing configuration parameters for AVAIN's core and all of its current modules. How a module can use the AVAIN framework to specify its own configuration parameters is described on the [Creating a New Module](Creating-a-New-Module) wiki page.
+AVAIN and its modules can be configured to a high degree. The default configuration file is located at [``config/default.txt``](https://github.com/DustinBorn/avain/blob/master/config/default.txt). With the [``-c``](Usage#c_flag) program argument, the user can specify their own custom configuration file or an existing configuration profile. The values in the custom config file overwrite the default values. The custom config does not have to contain all configuration parameters, only the ones that should be overwritten. It is advised that the user supplies their own configuration file instead of manually overwriting the default configuration file. This wiki page describes the structure of the configuration file, the concept of configuration profiles and the existing configuration parameters for AVAIN's core and all of its current modules. How a module can use the AVAIN framework to specify its own configuration parameters is described on the [Creating a New Module](Creating-a-New-Module) wiki page.
 
 ## Structure
-Like in many programming languages, comments can be made with ``//`` and ``/* */``. The strings surrounded by ``[`` and ``]`` specify the module the following configuration settings apply to. Every setting has to be placed on a separate line. Settings are specified using a ``key = value`` structure. The keys and values can be custom for every module; mostly AVAIN does not have restrictions on keys or values.
+Like in many programming languages, comments can be made with ``//`` and ``/* */``. The strings surrounded by ``[`` and ``]`` specify the module the following configuration settings apply to. Every setting has to be placed on a separate line. Settings are specified using a ``key = value`` structure. The keys and values can be custom for every module; mostly AVAIN does not have restrictions on keys or values. For examples, have a look at the folder of configuration profiles [``config``](https://github.com/DustinBorn/avain/blob/master/config).
+
+## Configuration Profiles
+Configuration profiles are essentially the same as normal configuration files. By placing these files into AVAIN's designated [``config``](https://github.com/DustinBorn/avain/blob/master/config) directory, they become configuration profiles. The good thing about configuration profiles is that you can use them globally without having to know the exact file path of the configuration file. For example, say you are in AVAIN's base directory and want to use a custom config file called ``myconfig.txt`` that is placed in AVAIN's ``config`` directory. When you call AVAIN, you can now either specify this configuration using its filepath:
+```
+avain -n 192.168.0.42 -c config/myconfig.txt
+```
+or by referring to its configuration profile:
+```
+avain -n 192.168.0.42 -c myconfig
+```
+Again, you can use the latter call from anywhere on the file system and your custom config from ``myconfig.txt`` will be used. Generally, to specify a profile to use via the [``-c``](Usage#c_flag) argument, you simply have to give it the name (or an unambiguous prefix thereof) of the file within the config directory *without its file extension*. Note: in case of a naming conflict of a local file that has no extension and configuration profile, the local file will be used by AVAIN.
+
 
 ## Nmap Scanner Module
 | Parameter name | Type | Description | Default |
