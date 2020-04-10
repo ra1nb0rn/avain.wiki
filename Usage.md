@@ -40,6 +40,7 @@ The different program arguments are described as follows:
 Out of the above arguments, required is at least one of **-n/--network**, **-nL/--network-list**, **-uM/--update-modules**, **-i/--input** or any one of  **[-sR/--scan-results, -vS/--vulnerability-scores, -wM/--webserver-map]**.
 
 Once called, AVAIN runs automatically without the need for further user interaction. If the user specified a certain output directory, the results are put into that directory. Otherwise they are put into a directory named similarly to ``avain_output-20180824_235333``, where the numbers are a (unique) timestamp of the current day and time.
+
 **Note:** As mentioned in [Getting Started](Getting-Started#Introduction), on the first run, you may have to allow some software to run, or "allow incoming network connections" for the crawler module, because it utilizes a local Unix socket.
 
 
