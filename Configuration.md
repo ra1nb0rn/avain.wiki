@@ -116,15 +116,16 @@ Again, you can use the latter call from anywhere on the file system and your cus
 | follow_refresh_intent | boolean | Whether to follow a refresh intent (refresh signaled inside HTML: ``<meta http-equiv="refresh" content="...">)`` | False |
 | show_sqlmap_output | boolean | Print the full output of every sqlmap call made (very verbose) | False |
 | dump_data | boolean | If SQL Injections are found, exploit these to dump DB data & tables | False |
-| var_optimal | float | Optimal variance of a HTTP parameter (used for computing commonality scores of HTTP params). *Must be between 0 and 1*. | 0.8 |
-| weight_frequency | float | Importance of frequency of HTTP parameters (used for computing commonality scores of HTTP params). *Must be between 0 and 1*. | 0.75 |
-| weight_variance | float | importance of variance of HTTP parameters (used for computing commonality scores of HTTP params). *Must be between 0 and 1*. | 0.25 |
+| var_optimal | float | Optimal variance of a HTTP parameter (used for computing commonality scores of HTTP params). *Must be between 0 and 1* | 0.8 |
+| weight_frequency | float | Importance of frequency of HTTP parameters (used for computing commonality scores of HTTP params). *Must be between 0 and 1* | 0.75 |
+| weight_variance | float | importance of variance of HTTP parameters (used for computing commonality scores of HTTP params). *Must be between 0 and 1* | 0.25 |
 
 
 ### SMB Enumeration Module
 | Parameter name | Type | Description | Default |
 |:---:|:---:|---|:---:|
-| accounts | list of tuples | List of accounts to use for authentication to SMB services while enumerating. | is commented out |
+| use_nmap_scripts | boolean | Whether the Nmap SMB vulnerability scripts should be used | True |
+| accounts | list of tuples | List of accounts to use for authentication to SMB services while enumerating | is commented out |
 
 
 ### WPScan Module
