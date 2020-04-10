@@ -79,6 +79,58 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * [comment_parser](https://github.com/jeanralphaviles/comment_parser) (Pip)
   * [Chromedriver](https://github.com/SeleniumHQ/selenium/wiki/ChromeDriver) (Apt)
   * [LinkFinder](https://github.com/GerbenJavado/LinkFinder) (via download of repository)
+* **Problem:**
+  * In some cases the crawler can get stuck when using Selenium. If that happens, simply [disable Selenium crawling in the config of this module](https://github.com/DustinBorn/avain/wiki/Configuration#web-crawler--scraper-module)
+
+***
+
+### SQLMap Module
+* **Path:** [``modules/web/sqlmap``](https://github.com/DustinBorn/avain/tree/master/modules/web/sqlmap)
+* **Description:**
+  * Uses the given AVAIN [scan result &amp; webserver map](Result-Sharing) to test every host with an HTTP(s) server for SQL Injections in its parameters and cookies.
+  * Because this can take a long time, the number and type of parameters can be influenced via [the module's configuration](https://github.com/DustinBorn/avain/wiki/Configuration#sqlmap-module)
+  * If configured, it can use found SQL Injections to dump data
+* **Output files:**
+  * A file that contains all found SQL Injections, including type information
+  * The entire SQLMap output with and without coloring
+  * The directory that SQLMap created and used to store its final and intermediate results in
+  * If SQL Injections were found and data was dumped, all the dumped data
+* **Used software:**
+  * (SQLMap](https://github.com/sqlmapproject/sqlmap)
+* **Note:**
+  * SQLMap in some cases may have side effects that change DB data if SQL Injections are found. Therefore you may not want to disable this module against a sensitive or valuable system
+
+***
+
+### SMB Enumeration
+* **Path:** [``modules/smb/avain_enum.py``](https://github.com/DustinBorn/avain/tree/master/modules/smb/avain_enum.py)
+* **Description:**
+  * Enumerates SMB services to discover shares, users and other things
+  * By default only uses a guest account, but further accounts to use for authentication [can be configured](https://github.com/DustinBorn/avain/wiki/Configuration#smb-enumeration-module)
+  * Uses all Nmap SMB vulnerability scripts to check whether SMB services are vulnerable
+* **Output files:**
+  * Output of SMBMap
+  * Output of Enum4Linux
+  * Output of Nmap SMB vulnerability scripts
+* **Used software:**
+  * [SMBMap](https://github.com/ShawnDEvans/smbmap)
+  * [Enum4Linux](https://github.com/portcullislabs/enum4linux) (*only if available; has to be installed manually by the user*)
+  * [Nmap SMB vulnerability scripts](https://github.com/nmap/nmap/tree/master/scripts)
+* **Note:**
+  * Some Nmap vulnerability scripts can cause Denial of Service. Therefore if you use this module (is enabled by default) against a sensitive or valuable system, [disable usage of the Nmap scripts via the config](https://github.com/DustinBorn/avain/wiki/Configuration#smb-enumeration-module).
+
+***
+
+### WPScan Module
+* **Path:** [``modules/web/cms_scanner/wpscan``](https://github.com/DustinBorn/avain/tree/master/modules/web/cms_scanner/wpscan)
+* **Description:**
+  * Uses the given AVAIN [scan result &amp; webserver map](Result-Sharing) to find common WordPress paths and files, e.g. ``wp-content``, anywhere on the web server
+  * Uses WPScan to analyze the WordPress instance for version, installed plugins, users and other information
+* **Output files:**
+  * WPScans output with and without coloring
+  * A file containing URLs to every discovered WordPress installation
+* **Used software:**
+  * [WPScan](https://github.com/wpscanteam/wpscan)
 
 ***
 
