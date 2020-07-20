@@ -2,7 +2,7 @@
 This page shows you how to setup AVAIN on your system.
 First, you need to clone the repository and cd into it:
 ```
-git clone https://github.com/DustinBorn/avain.git && cd avain
+git clone https://github.com/ra1nb0rn/avain.git && cd avain
 ```
 After that, you can either [use the available Dockerfile to create an AVAIN image](#Docker), [have the available install script install AVAIN automatically on your system](#Automated-Installation) or [install AVAIN manually](#Manual-Installation). Once you have AVAIN set up, you can invoke it within a shell by simply calling it like any other program: ``avain``. For more information about calling and using AVAIN, see the [Usage](Usage) wiki page.<br>
 
