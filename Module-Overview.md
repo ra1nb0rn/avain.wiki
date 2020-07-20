@@ -4,7 +4,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ## Module Overview
 
 ### Nmap Scanner
-* **Path**: [``modules/nmap``](https://github.com/DustinBorn/avain/tree/master/modules/nmap)
+* **Path**: [``modules/nmap``](https://github.com/ra1nb0rn/avain/tree/master/modules/nmap)
 * **Description:**
   * Configurable Nmap scan (with additional scripts)
   * Aggregation of Nmap's results:
@@ -20,7 +20,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ***
 
 ### CVE Analyzer
-* **Path**: [``modules/cve_correlation``](https://github.com/DustinBorn/avain/tree/master/modules/cve_correlation)
+* **Path**: [``modules/cve_correlation``](https://github.com/ra1nb0rn/avain/tree/master/modules/cve_correlation)
 * **Description:**
   * Uses the shared AVAIN [scan result](Result-Sharing) to look up CVE / NVD information for OS and services
   * Use CVE / NVD information and Exploit DB data to search for available exploits
@@ -47,7 +47,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ***
 
 ### Gobuster Directory Brute Force
-* **Path**: [``modules/web/gobuster``](https://github.com/DustinBorn/avain/tree/master/modules/web/gobuster)
+* **Path**: [``modules/web/gobuster``](https://github.com/ra1nb0rn/avain/tree/master/modules/web/gobuster)
 * **Description:**
   * Directory brute force based on the given AVAIN [scan result](Result-Sharing)
   * Configurable wordlist, extensions, depth and more
@@ -61,7 +61,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ***
 
 ### Web Crawler / Scraper
-* **Path**: [``modules/web/crawler``](https://github.com/DustinBorn/avain/tree/master/modules/web/crawler)
+* **Path**: [``modules/web/crawler``](https://github.com/ra1nb0rn/avain/tree/master/modules/web/crawler)
 * **Description:**
   * Uses the given AVAIN [scan result &amp; webserver map](Result-Sharing) to crawl every host with an HTTP(s) server running
   * Uses [Scrapy]() at its base and parses HTML forms to discover GET / POST parameters
@@ -80,15 +80,15 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * [Chromedriver](https://github.com/SeleniumHQ/selenium/wiki/ChromeDriver) (Apt)
   * [LinkFinder](https://github.com/GerbenJavado/LinkFinder) (via download of repository)
 * **Problem:**
-  * In some cases the crawler can get stuck when using Selenium. If that happens, simply [disable Selenium crawling in the config of this module](https://github.com/DustinBorn/avain/wiki/Configuration#web-crawler--scraper-module)
+  * In some cases the crawler can get stuck when using Selenium. If that happens, simply [disable Selenium crawling in the config of this module](https://github.com/ra1nb0rn/avain/wiki/Configuration#web-crawler--scraper-module)
 
 ***
 
 ### SQLMap Module
-* **Path:** [``modules/web/sqlmap``](https://github.com/DustinBorn/avain/tree/master/modules/web/sqlmap)
+* **Path:** [``modules/web/sqlmap``](https://github.com/ra1nb0rn/avain/tree/master/modules/web/sqlmap)
 * **Description:**
   * Uses the given AVAIN [scan result &amp; webserver map](Result-Sharing) to test every host with an HTTP(s) server for SQL Injections in its parameters and cookies.
-  * Because this can take a long time, the number and type of parameters can be influenced via [the module's configuration](https://github.com/DustinBorn/avain/wiki/Configuration#sqlmap-module)
+  * Because this can take a long time, the number and type of parameters can be influenced via [the module's configuration](https://github.com/ra1nb0rn/avain/wiki/Configuration#sqlmap-module)
   * If configured, it can use found SQL Injections to dump data
 * **Output files:**
   * A file that contains all found SQL Injections, including type information
@@ -103,10 +103,10 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ***
 
 ### SMB Enumeration
-* **Path:** [``modules/smb/avain_enum.py``](https://github.com/DustinBorn/avain/tree/master/modules/smb/avain_enum.py)
+* **Path:** [``modules/smb/avain_enum.py``](https://github.com/ra1nb0rn/avain/tree/master/modules/smb/avain_enum.py)
 * **Description:**
   * Enumerates SMB services to discover shares, users and other things
-  * By default only uses a guest account, but further accounts to use for authentication [can be configured](https://github.com/DustinBorn/avain/wiki/Configuration#smb-enumeration-module)
+  * By default only uses a guest account, but further accounts to use for authentication [can be configured](https://github.com/ra1nb0rn/avain/wiki/Configuration#smb-enumeration-module)
   * Uses all Nmap SMB vulnerability scripts to check whether SMB services are vulnerable
 * **Output files:**
   * Output of SMBMap
@@ -117,12 +117,12 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
   * [Enum4Linux](https://github.com/portcullislabs/enum4linux) (*only if available; has to be installed manually by the user*)
   * [Nmap SMB vulnerability scripts](https://github.com/nmap/nmap/tree/master/scripts)
 * **Note:**
-  * Some Nmap vulnerability scripts can cause Denial of Service. Therefore if you use this module (is enabled by default) against a sensitive or valuable system, [disable usage of the Nmap scripts via the config](https://github.com/DustinBorn/avain/wiki/Configuration#smb-enumeration-module).
+  * Some Nmap vulnerability scripts can cause Denial of Service. Therefore if you use this module (is enabled by default) against a sensitive or valuable system, [disable usage of the Nmap scripts via the config](https://github.com/ra1nb0rn/avain/wiki/Configuration#smb-enumeration-module).
 
 ***
 
 ### WPScan Module
-* **Path:** [``modules/web/cms_scanner/wpscan``](https://github.com/DustinBorn/avain/tree/master/modules/web/cms_scanner/wpscan)
+* **Path:** [``modules/web/cms_scanner/wpscan``](https://github.com/ra1nb0rn/avain/tree/master/modules/web/cms_scanner/wpscan)
 * **Description:**
   * Uses the given AVAIN [scan result &amp; webserver map](Result-Sharing) to find common WordPress paths and files, e.g. ``wp-content``, anywhere on the web server
   * Uses WPScan to analyze the WordPress instance for version, installed plugins, users and other information
@@ -135,7 +135,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ***
 
 ### SSH Credential Brute Force
-* **Path**: [``modules/login_bruteforce/hydra_ssh``](https://github.com/DustinBorn/avain/tree/master/modules/login_bruteforce/hydra_ssh)
+* **Path**: [``modules/login_bruteforce/hydra_ssh``](https://github.com/ra1nb0rn/avain/tree/master/modules/login_bruteforce/hydra_ssh)
 * **Description:**
   * Uses the given AVAIN [scan result](Result-Sharing) and [Hydra](https://github.com/vanhauser-thc/thc-hydra) to brute force SSH servers for valid login credentials
   * Number of tasks &amp; wordlist to use are configurable
@@ -148,7 +148,7 @@ AVAIN is a **modular** framework for the vulnerability analysis or penetration t
 ***
 
 ### Telnet Credential Brute Force
-* **Path**: [``modules/login_bruteforce/hydra_telnet``](https://github.com/DustinBorn/avain/tree/master/modules/login_bruteforce/hydra_telnet)
+* **Path**: [``modules/login_bruteforce/hydra_telnet``](https://github.com/ra1nb0rn/avain/tree/master/modules/login_bruteforce/hydra_telnet)
 * **Description:**
   * Uses the given AVAIN [scan result](Result-Sharing) and [Hydra](https://github.com/vanhauser-thc/thc-hydra) to brute force Telnet servers for valid login credentials
   * Number of tasks &amp; wordlist to use are configurable
