@@ -15,7 +15,7 @@ AVAIN comes with a Dockerfile. To build an AVAIN docker image, cd into the direc
 ```
 docker build -t avain .
 ```
-Then start a container with the new image like this:
+This may take a while. After the build has completed, start a container with the new image like this:
 ```
 docker run -it avain
 ```
