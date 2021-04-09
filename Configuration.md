@@ -138,3 +138,4 @@ Again, you can use the latter call from anywhere on the file system and your cus
 | max_threads | integer | The max threads to use within WPScan | 5 |
 | disable_tls_checks | boolean | "Disables SSL/TLS certificate verification, and downgrade to TLS1.0+" (from WPScan help) | True |
 | stealthy | boolean | Use a random user agent and passive detection methods (see WPScan help) | False |
+| plugins_detection_mode | string | The WPScan plugins detection mode to use ("passive", "aggressive", or "mixed"). Note that "aggressive" and "mixed" can significantly increase scan time. | passive |
